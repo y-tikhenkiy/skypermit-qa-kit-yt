@@ -2,7 +2,7 @@
 
 **ID:** TC-AUTH-002
 **Type:** E2E
-**Doc ref:** `docs/04-frontend-spec.md` «Operator portal» — «creating both together and logging the operator in immediately.»; `data-testid` `operator-session-info` «shown when logged in»
+**Doc ref:** «04 — Frontend Spec» (Confluence SD1) «Operator portal» — «creating both together and logging the operator in immediately.»; `data-testid` `operator-session-info` «shown when logged in»
 
 ## Preconditions
 - Оператора з таким самим `email` і `national_id`, які вводяться в кроці 2, у системі немає (обидва поля `unique`).

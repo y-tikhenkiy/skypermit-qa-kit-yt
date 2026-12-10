@@ -1,0 +1,9 @@
+{
+  "suite_name": "{title}",
+  "run_title": "{key}: {title} — UI",
+  "allowed_check_type": "ui",
+  "skip_statuses": ["суперечить", "не описано"],
+  "max_fix_attempts": 1,
+  "drafts_dir": ".claude/tmp/story-to-tests/{key}",
+  "cases_dir": "test-cases"
+}
