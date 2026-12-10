@@ -1,5 +1,10 @@
 {
   "permissions": {
+    "allow": [
+      "mcp__atlassian__getConfluencePage",
+      "mcp__atlassian__getPagesInConfluenceSpace",
+      "mcp__atlassian__searchConfluenceUsingCql"
+    ],
     "deny": [
       "Edit(//Users/y.tykhenkyi/personal/genai-course/skypermit/**)",
       "Write(//Users/y.tykhenkyi/personal/genai-course/skypermit/**)",

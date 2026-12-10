@@ -2,7 +2,7 @@
 
 **ID:** TC-AUTH-001
 **Type:** API
-**Doc ref:** `docs/03-api-contract.md` «Authentication & authorisation» — «Registration always creates an operator at `L1` (least privilege); raising it is an out-of-band admin action, not a registration-form field.»
+**Doc ref:** «03 — API Contract» (Confluence SD1) «Authentication & authorisation» — «Registration always creates an operator at `L1` (least privilege); raising it is an out-of-band admin action, not a registration-form field.»
 
 ## Preconditions
 - Оператора з таким самим `email` і `national_id`, які використовуються в кроці 1, у системі немає (обидва поля `unique`).
