@@ -1,0 +1,92 @@
+Running your collection...
+postman
+
+SKY-7 API: submit повертає 422, якщо до початку польоту менше 6 годин
+
+Root setup SKY-7: operator
+
+  POST https://skypermit.vercel.app/api/v1/operators [201 Created, 3.43 KB, 4.3 s]
+  Pass  status is 201
+  Pass  body has id (string) and email (string)
+  Pass  authorisation_level is L1
+
+Root setup SKY-7: pilot
+
+  POST https://skypermit.vercel.app/api/v1/pilots [201 Created, 696 B, 1406 ms]
+  Pass  status is 201
+  Pass  body has id (string) and rating (string)
+
+Root setup SKY-7: aircraft
+
+  POST https://skypermit.vercel.app/api/v1/aircraft [201 Created, 704 B, 1116 ms]
+  Pass  status is 201
+  Pass  body has id (string) and mtom_grams (integer)
+
+Root API-OP-008: step 1 create flight request (window_start +6h30m)
+
+  POST https://skypermit.vercel.app/api/v1/flight-requests [201 Created, 1001 B, 1960 ms]
+  Pass  status is 201
+  Pass  body has id (string) and state DRAFT
+
+Root API-OP-008: step 2 validate (lead time 6h30m passes)
+
+  POST https://skypermit.vercel.app/api/v1/flight-requests/23e69cc4-8fae-4f3f-aaeb-d683cb61f809/validate [200 OK, 431 B, 1986 ms]
+  Pass  status is 2xx (success code of validate is not defined in 03 — API Contract)
+  Pass  status is not 422
+  Pass  body is a JSON object
+
+Root API-OP-008: step 3 get flight request (state stays DRAFT)
+
+  GET https://skypermit.vercel.app/api/v1/flight-requests/23e69cc4-8fae-4f3f-aaeb-d683cb61f809 [200 OK, 789 B, 841 ms]
+  Pass  status is 200
+  Pass  id matches and state is DRAFT
+
+Root API-OP-009: step 1 create flight request (window_start +2h)
+
+  POST https://skypermit.vercel.app/api/v1/flight-requests [201 Created, 999 B, 1512 ms]
+  Pass  status is 201
+  Pass  body has id (string) and state DRAFT
+
+Root API-OP-009: step 2 submit (lead time 2h → 422 TIME_WINDOW)
+
+  POST https://skypermit.vercel.app/api/v1/flight-requests/1bc9e097-d995-4ab3-942c-53a4ef617c28/submit [422 Unprocessable Entity, 523 B, 1393 ms]
+  Pass  status is 422
+  Pass  failing_gate is TIME_WINDOW
+  Pass  rule_reference is TSD-4 §2.1
+  Pass  message is a non-empty string
+
+Root API-OP-009: step 3 get flight request (REJECTED with reason)
+
+  GET https://skypermit.vercel.app/api/v1/flight-requests/1bc9e097-d995-4ab3-942c-53a4ef617c28 [200 OK, 863 B, 627 ms]
+  Pass  status is 200
+  Pass  state is REJECTED
+  Pass  failing_gate is TIME_WINDOW
+  Pass  rule_reference is TSD-4 §2.1
+  Pass  rejection_reason is a non-empty string
+Generating run report [json]...
+Saving run report [json]...
+Report created successfully! Saved to: /Users/y.tykhenkyi/personal/genai-course/skypermit-qa-kit-yt/api-automation/runs/2026-12-12-2142-SKY-7-API-submit-422-lead-time.json
+
+---------------------------------------------------------------------------
+|                         |              executed |                failed |
+--------------------------+-----------------------+------------------------
+|              iterations |                     1 |                     0 |
+--------------------------+-----------------------+------------------------
+|                requests |                     9 |                     0 |
+--------------------------+-----------------------+------------------------
+|            test-scripts |                     9 |                     0 |
+--------------------------+-----------------------+------------------------
+|      prerequest-scripts |                     4 |                     0 |
+--------------------------+-----------------------+------------------------
+|              assertions |                    25 |                     0 |
+---------------------------------------------------------------------------
+| total run duration: 15.3 s                                              |
+---------------------------------------------------------------------------
+| total data received: 3.15 KB (approx)                                   |
+---------------------------------------------------------------------------
+| average response time: 1690 ms [min: 627 ms, max: 4.3 s, s.d.: 1039 ms] |
+---------------------------------------------------------------------------
+
+Uploading Postman CLI run data to Postman Cloud...
+Uploaded successfully! View on Postman: https://go.postman.co/workspace/c70a27ea-5140-41ee-bd91-dab15bfdca9a/run/21328093-f2f8c520-874f-48b5-bbac-18d30790e2b9
+

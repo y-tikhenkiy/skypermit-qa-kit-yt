@@ -1,0 +1,12 @@
+{
+  "suite_name": "{title}",
+  "run_title": "{key} · API",
+  "allowed_check_type": "api",
+  "skip_statuses": ["суперечить", "не описано"],
+  "max_fix_attempts": 1,
+  "drafts_dir": ".claude/tmp/story-to-api-tests/{key}",
+  "cases_dir": "test-cases",
+  "postman_workspace": "SkyPermit",
+  "collection_name": "{key} {title}",
+  "base_url": "https://skypermit.vercel.app/api/v1"
+}

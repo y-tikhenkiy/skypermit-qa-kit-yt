@@ -88,19 +88,21 @@ allowed-tools: mcp__testomatio__suites, mcp__testomatio__tests, mcp__testomatio_
 
 ## Режим `report`
 
-**Вхід:** `run_id` і список результатів:
+**Вхід:** `run_id` (з виходу режиму `run`) і список результатів. Тест у результаті задається `test_id` або `case_id` (так віддає `postman-cli-run`). Якщо передано обидва, береться `test_id`:
 
 ```json
 {
   "run_id": "…",
   "results": [
     { "test_id": "…", "status": "passed" },
-    { "test_id": "…", "status": "failed", "message": "що очікувалось і що сталось", "run_time": 12.5 }
+    { "case_id": "API-OP-005", "status": "failed", "message": "що очікувалось і що сталось", "run_time": 12.5 }
   ]
 }
 ```
 
-Значення `status`: `passed`, `failed`, `skipped`. Для `failed` потрібен `message` із конкретним розходженням (очікуване й фактичне). Без нього результат не записуй і повідом, чого бракує, але не вигадуй текст.
+Значення `status`: `passed`, `failed`, `skipped`. Для `failed` потрібен `message` із конкретним розходженням (очікуване й фактичне). Якщо його немає, результат усе одно записується як `failed`, щоб провал не загубився, з `message` «Причину не передано викликачем», і про це є попередження у відповіді. Текст причини не вигадуй.
+
+0. **Визнач `test_id` для результатів із `case_id`.** `tests list` із `tql` = `test % '<case_id>:'`, залиш тести, чий `clean_title` починається з `<case_id>: ` (двокрапка й пробіл). Якщо збіг рівно один і цей тест є в ранi (`testruns list` з `run_id` і `test_ids`), використовуй його id. Якщо збігу немає, тест не в ранi або збігів кілька, результат не записуй, а `case_id` перелічи у виході як `unresolved`. Не вгадуй.
 
 1. Для кожного результату знайди наявний запис виконання в ранi: `testruns list` із `run_id` і `test_ids`. Якщо запис є, онови його (`testruns update`) зі `status`, `message`, `run_time`. Якщо немає, створи (`testruns create` із `run_id`, `test_id`, `status`, `message`, `run_time`). Так на один тест припадає один результат.
 2. Не чіпай тести рану, для яких результату немає: вони лишаються `pending`. Не позначай їх `passed` чи `skipped` самотужки. Перелічи їх у виході як `not_reported`.
@@ -116,6 +118,7 @@ allowed-tools: mcp__testomatio__suites, mcp__testomatio__tests, mcp__testomatio_
   "failed": 1,
   "skipped": 0,
   "not_reported": ["test_id"],
+  "unresolved": ["case_id"],
   "url": "…"
 }
 ```
