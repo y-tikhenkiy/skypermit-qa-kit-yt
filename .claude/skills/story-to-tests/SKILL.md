@@ -1,6 +1,6 @@
 ---
 name: story-to-tests
-description: Веде UI-задачу Jira до схвалених тест-кейсів у Testomat.io одним флоу. Читає задачу (jira-intake), зупиняється, якщо check_type не ui; звіряє критерії з документацією (story-doc-check) і з кодом (агент implementation-check) і питає, чи продовжувати; генерує кейси (ui-test-case-creator) у тимчасову теку й перевіряє їх (tc-verifier); показує кейси й чекає схвалення; лише після нього переносить схвалені в test-cases/ і через testomat-sync записує їх та створює ран. Приймає ключ задачі, наприклад `/story-to-tests SKY-6`. Використовуй, коли користувач хоче пройти UI-задачу від Jira до кейсів у Testomat, каже «зроби кейси по SKY-N», «story to tests» чи просить повний флоу задачі. Не використовуй для API-задач (для них буде окремий флоу), для окремих кроків (jira-intake, story-doc-check, ui-test-case-creator, testomat-sync викликай напряму), для закриття прогалин у покритті правил (cover-gaps) і для тест-планів (test-plan).
+description: Веде UI-задачу Jira до схвалених тест-кейсів у Testomat.io одним флоу. Читає задачу (jira-intake), зупиняється, якщо check_type не ui (для api пропонує /story-to-api-tests); звіряє критерії з документацією (story-doc-check) і з кодом (агент implementation-check) і питає, чи продовжувати; генерує кейси (ui-test-case-creator) у тимчасову теку й перевіряє їх (tc-verifier); показує кейси й чекає схвалення; лише після нього переносить схвалені в test-cases/ і через testomat-sync записує їх та створює ран. Приймає ключ задачі, наприклад `/story-to-tests SKY-6`. Використовуй, коли користувач хоче пройти UI-задачу від Jira до кейсів у Testomat, каже «зроби кейси по SKY-N», «story to tests» чи просить повний флоу задачі. Не використовуй для API-задач (для них скіл story-to-api-tests), для окремих кроків (jira-intake, story-doc-check, ui-test-case-creator, testomat-sync викликай напряму), для закриття прогалин у покритті правил (cover-gaps) і для тест-планів (test-plan).
 allowed-tools: Skill, Agent, Read, Glob, Bash(mkdir:*), Bash(mv:*), Bash(ls:*)
 ---
 
@@ -26,7 +26,7 @@ allowed-tools: Skill, Agent, Read, Glob, Bash(mkdir:*), Bash(mv:*), Bash(ls:*)
 Виклич скіл `jira-intake` із ключем і розбери JSON.
 
 - `check_type` не дорівнює `config.allowed_check_type`:
-  - `api`: зупинись і скажи: «Це API-задача. Для API-задач буде окремий флоу, цей скіл їх не обробляє».
+  - `api`: зупинись і запропонуй: «Це API-задача, цей скіл її не обробляє. Для API-задач є `/story-to-api-tests <ключ задачі>`. Запустити його?». Сам `story-to-api-tests` не викликай: рішення за користувачем.
   - `null`: зупинись, перекажи `notes` (немає мітки ui/api чи є обидві) і попроси виправити мітки в Jira. Тип не вгадуй.
 - `acceptance_criteria` порожній: зупинись і перекажи `notes`. Без критеріїв не від чого відштовхуватись.
 - Помилку `jira-intake` (задачу не знайдено, потрібен `/mcp`) покажи як є й зупинись.
